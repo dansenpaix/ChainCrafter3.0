@@ -8,6 +8,7 @@ import { preloadAllAssets } from './utils/assetLoader';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('generator');
+  const [studioPreset, setStudioPreset] = useState(null);
 
   useEffect(() => {
     // Preload all 70+ layer PNG assets on app launch
@@ -21,13 +22,13 @@ export default function App() {
 
       {/* Main Workspace */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        {activeTab === 'generator' && <PfpStudio />}
+        {activeTab === 'generator' && <PfpStudio initialPreset={studioPreset} />}
         {activeTab === 'pixelator' && <PixelatorStudio />}
         {activeTab === 'showcase' && (
           <ShowcaseGallery
             setActiveTab={setActiveTab}
             onSelectPreset={(recipe) => {
-              // Preset selected from gallery
+              setStudioPreset(recipe);
             }}
           />
         )}

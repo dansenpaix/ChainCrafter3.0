@@ -129,11 +129,12 @@ export const BASE_SKINS = [
 ];
 
 export const OUTFITS = [
-  { id: 'minimalist_tee', name: 'Minimalist Tee', file: '/nft_pfp_pack_v2/OUTFITS/minimalist_tee.png', rarity: 'Common' },
+  { id: 'techwear_jacket_white', name: 'Tactical Techwear Jacket (White)', file: '/nft_pfp_pack_v2/OUTFITS/techwear_jacket_white.png', rarity: 'Common' },
   { id: 'casual_kimono', name: 'Casual Cyber Kimono', file: '/nft_pfp_pack_v2/OUTFITS/casual_kimono.png', rarity: 'Common' },
   { id: 'cyberpunk_hoodie', name: 'Cyberpunk Oversized Hoodie', file: '/nft_pfp_pack_v2/OUTFITS/cyberpunk_hoodie.png', rarity: 'Uncommon' },
   { id: 'techwear_jacket', name: 'Tactical Techwear Jacket', file: '/nft_pfp_pack_v2/OUTFITS/techwear_jacket.png', rarity: 'Rare' },
-  { id: 'mecha_suit_collar', name: 'Mecha Exosuit Collar', file: '/nft_pfp_pack_v2/OUTFITS/mecha_suit_collar.png', rarity: 'Legendary' }
+  { id: 'mecha_suit_collar', name: 'Mecha Exosuit Collar', file: '/nft_pfp_pack_v2/OUTFITS/mecha_suit_collar.png', rarity: 'Legendary' },
+  { id: 'minimalist_tee', name: 'Minimalist Tee', file: '/nft_pfp_pack_v2/OUTFITS/minimalist_tee.png', rarity: 'Common', comingSoon: true }
 ];
 
 export const MOUTHS = [
@@ -203,12 +204,12 @@ export const HAIR_STYLES = [
   { id: 'cyberpunk_undercut_platinum_blonde', name: 'Cyber Undercut / Platinum Blonde', file: '/nft_pfp_pack_v2/HAIR_STYLES/cyberpunk_undercut_platinum_blonde.png', style: 'Cyber Undercut', color: 'Platinum Blonde', colorHex: '#e4e4e7', rarity: 'Rare' },
   { id: 'cyberpunk_undercut_neon_green', name: 'Cyber Undercut / Neon Green', file: '/nft_pfp_pack_v2/HAIR_STYLES/cyberpunk_undercut_neon_green.png', style: 'Cyber Undercut', color: 'Neon Green', colorHex: '#39ff14', rarity: 'Rare' },
 
-  // Flowing Long
-  { id: 'flowing_long_obsidian_black', name: 'Flowing Long / Obsidian Black', file: '/nft_pfp_pack_v2/HAIR_STYLES/flowing_long_obsidian_black.png', style: 'Flowing Long', color: 'Obsidian Black', colorHex: '#18181b', rarity: 'Uncommon' },
-  { id: 'flowing_long_electric_blue', name: 'Flowing Long / Electric Blue', file: '/nft_pfp_pack_v2/HAIR_STYLES/flowing_long_electric_blue.png', style: 'Flowing Long', color: 'Electric Blue', colorHex: '#0070f3', rarity: 'Uncommon' },
-  { id: 'flowing_long_hot_pink', name: 'Flowing Long / Hot Pink', file: '/nft_pfp_pack_v2/HAIR_STYLES/flowing_long_hot_pink.png', style: 'Flowing Long', color: 'Hot Pink', colorHex: '#ff007f', rarity: 'Rare' },
-  { id: 'flowing_long_platinum_blonde', name: 'Flowing Long / Platinum Blonde', file: '/nft_pfp_pack_v2/HAIR_STYLES/flowing_long_platinum_blonde.png', style: 'Flowing Long', color: 'Platinum Blonde', colorHex: '#e4e4e7', rarity: 'Rare' },
-  { id: 'flowing_long_neon_green', name: 'Flowing Long / Neon Green', file: '/nft_pfp_pack_v2/HAIR_STYLES/flowing_long_neon_green.png', style: 'Flowing Long', color: 'Neon Green', colorHex: '#39ff14', rarity: 'Rare' },
+  // Flowing Long (Coming Soon)
+  { id: 'flowing_long_obsidian_black', name: 'Flowing Long / Obsidian Black', file: '/nft_pfp_pack_v2/HAIR_STYLES/flowing_long_obsidian_black.png', style: 'Flowing Long', color: 'Obsidian Black', colorHex: '#18181b', rarity: 'Uncommon', comingSoon: true },
+  { id: 'flowing_long_electric_blue', name: 'Flowing Long / Electric Blue', file: '/nft_pfp_pack_v2/HAIR_STYLES/flowing_long_electric_blue.png', style: 'Flowing Long', color: 'Electric Blue', colorHex: '#0070f3', rarity: 'Uncommon', comingSoon: true },
+  { id: 'flowing_long_hot_pink', name: 'Flowing Long / Hot Pink', file: '/nft_pfp_pack_v2/HAIR_STYLES/flowing_long_hot_pink.png', style: 'Flowing Long', color: 'Hot Pink', colorHex: '#ff007f', rarity: 'Rare', comingSoon: true },
+  { id: 'flowing_long_platinum_blonde', name: 'Flowing Long / Platinum Blonde', file: '/nft_pfp_pack_v2/HAIR_STYLES/flowing_long_platinum_blonde.png', style: 'Flowing Long', color: 'Platinum Blonde', colorHex: '#e4e4e7', rarity: 'Rare', comingSoon: true },
+  { id: 'flowing_long_neon_green', name: 'Flowing Long / Neon Green', file: '/nft_pfp_pack_v2/HAIR_STYLES/flowing_long_neon_green.png', style: 'Flowing Long', color: 'Neon Green', colorHex: '#39ff14', rarity: 'Rare', comingSoon: true },
 
   // Spiky Shonen
   { id: 'spiky_shonen_obsidian_black', name: 'Spiky Shonen / Obsidian Black', file: '/nft_pfp_pack_v2/HAIR_STYLES/spiky_shonen_obsidian_black.png', style: 'Spiky Shonen', color: 'Obsidian Black', colorHex: '#18181b', rarity: 'Rare' },
@@ -230,14 +231,126 @@ export const ACCESSORIES = [
 ];
 
 export const PREVIEWS = [
-  { id: 'preview_spiky_blue', name: 'Spiky Electric', file: '/nft_pfp_pack_v2/PREVIEWS/preview_spiky_blue.png', tags: ['Spiky', 'Electric Blue', 'Visor'] },
-  { id: 'preview_long_pink', name: 'Neon Stardust', file: '/nft_pfp_pack_v2/PREVIEWS/preview_long_pink.png', tags: ['Flowing Long', 'Hot Pink', 'Halo'] },
-  { id: 'preview_hoodie_grid', name: 'Grid Runner', file: '/nft_pfp_pack_v2/PREVIEWS/preview_hoodie_grid.png', tags: ['Hoodie', 'Cyber Grid'] },
-  { id: 'preview_mecha_gradient', name: 'Mecha Sovereign', file: '/nft_pfp_pack_v2/PREVIEWS/preview_mecha_gradient.png', tags: ['Mecha Collar', 'Heterochromia'] },
-  { id: 'preview_visor_obsidian', name: 'Obsidian Agent', file: '/nft_pfp_pack_v2/PREVIEWS/preview_visor_obsidian.png', tags: ['Cyborg', 'Visor', 'Techwear'] },
-  { id: 'preview_kimono_graffiti', name: 'Graffiti Ronin', file: '/nft_pfp_pack_v2/PREVIEWS/preview_kimono_graffiti.png', tags: ['Kimono', 'Graffiti', 'Horns'] },
-  { id: 'preview_hype', name: 'Hype Cyberpunk', file: '/nft_pfp_pack_v2/PREVIEWS/preview_hype.png', tags: ['Hype', 'Undercut'] },
-  { id: 'preview_alien_pale', name: 'Alien Bio-Glow', file: '/nft_pfp_pack_v2/PREVIEWS/preview_alien_pale.png', tags: ['Alien Skin', 'Platinum'] }
+  {
+    id: 'preview_volt_visor',
+    name: 'Volt Visor',
+    file: '/nft_pfp_pack_v2/PREVIEWS/showcase_1_volt_visor.jpg',
+    tags: ['Alien Skin', 'Visor', 'Techwear'],
+    traits: {
+      BACKGROUND: 'solid_violet',
+      BASE_SKIN: 'tan_alien',
+      OUTFITS: 'techwear_jacket',
+      MOUTH: 'aggressive_ready',
+      EYES: 'aggressive_ready_golden_amber',
+      HAIR_STYLES: 'spiky_shonen_platinum_blonde',
+      ACCESSORIES: 'cyber_visor'
+    }
+  },
+  {
+    id: 'preview_reptilian_agent',
+    name: 'Reptilian Agent',
+    file: '/nft_pfp_pack_v2/PREVIEWS/showcase_2_reptilian_agent.jpg',
+    tags: ['Reptilian', 'White Techwear', 'Bob Cut'],
+    traits: {
+      BACKGROUND: 'solid_hot_pink',
+      BASE_SKIN: 'tan_reptilian',
+      OUTFITS: 'techwear_jacket_white',
+      MOUTH: 'stoic_neutral',
+      EYES: 'stoic_neutral_golden_amber',
+      HAIR_STYLES: 'bob_cut_obsidian_black',
+      ACCESSORIES: 'retro_sunglasses'
+    }
+  },
+  {
+    id: 'preview_spiky_blue',
+    name: 'Spiky Grid Runner',
+    file: '/nft_pfp_pack_v2/PREVIEWS/showcase_3_grid_runner.jpg',
+    tags: ['Spiky', 'Electric Blue', 'Visor'],
+    traits: {
+      BACKGROUND: 'cyberpunk_grid',
+      BASE_SKIN: 'pale_cyborg',
+      OUTFITS: 'cyberpunk_hoodie',
+      MOUTH: 'confident_smirk',
+      EYES: 'confident_smirk_golden_amber',
+      HAIR_STYLES: 'spiky_shonen_electric_blue',
+      ACCESSORIES: 'cyber_visor'
+    }
+  },
+  {
+    id: 'preview_neon_seraph',
+    name: 'Neon Seraph',
+    file: '/nft_pfp_pack_v2/PREVIEWS/showcase_4_neon_seraph.jpg',
+    tags: ['Alien Skin', 'Hot Pink', 'Halo'],
+    traits: {
+      BACKGROUND: 'abstract_graffiti_wall',
+      BASE_SKIN: 'darkbrown_alien',
+      OUTFITS: 'techwear_jacket_white',
+      MOUTH: 'stoic_neutral',
+      EYES: 'aggressive_ready_emerald_green',
+      HAIR_STYLES: 'spiky_shonen_hot_pink',
+      ACCESSORIES: 'neon_halo'
+    }
+  },
+  {
+    id: 'preview_toxic_hype',
+    name: 'Toxic Hype',
+    file: '/nft_pfp_pack_v2/PREVIEWS/showcase_5_toxic_hype.jpg',
+    tags: ['Neon Green', 'Kimono', 'Glasses'],
+    traits: {
+      BACKGROUND: 'abstract_graffiti_wall',
+      BASE_SKIN: 'warmolive_smooth',
+      OUTFITS: 'casual_kimono',
+      MOUTH: 'hype_excited',
+      EYES: 'hype_excited_emerald_green',
+      HAIR_STYLES: 'bob_cut_neon_green',
+      ACCESSORIES: 'round_glasses'
+    }
+  },
+  {
+    id: 'preview_phantom_mask',
+    name: 'Phantom Mask',
+    file: '/nft_pfp_pack_v2/PREVIEWS/showcase_6_phantom_mask.png',
+    tags: ['Cyborg', 'Face Mask', 'Heterochromia'],
+    traits: {
+      BACKGROUND: 'solid_obsidian',
+      BASE_SKIN: 'pale_cyborg',
+      OUTFITS: 'cyberpunk_hoodie',
+      MOUTH: 'stoic_neutral',
+      EYES: 'stoic_neutral_heterochromia_cyan_pink',
+      HAIR_STYLES: 'messy_curtain_obsidian_black',
+      ACCESSORIES: 'face_mask'
+    }
+  },
+  {
+    id: 'preview_mecha_sovereign',
+    name: 'Mecha Sovereign',
+    file: '/nft_pfp_pack_v2/PREVIEWS/showcase_7_mecha_sovereign.png',
+    tags: ['Mecha Collar', 'Undercut', 'Horns'],
+    traits: {
+      BACKGROUND: 'neon_gradient_magenta_cyan',
+      BASE_SKIN: 'darkbrown_cyborg',
+      OUTFITS: 'mecha_suit_collar',
+      MOUTH: 'confident_smirk',
+      EYES: 'confident_smirk_crimson_red',
+      HAIR_STYLES: 'cyberpunk_undercut_platinum_blonde',
+      ACCESSORIES: 'cybernetic_horns'
+    }
+  },
+  {
+    id: 'preview_electric_rebel',
+    name: 'Electric Rebel',
+    file: '/nft_pfp_pack_v2/PREVIEWS/showcase_8_electric_rebel.png',
+    tags: ['White Techwear', 'Earrings', 'Undercut'],
+    traits: {
+      BACKGROUND: 'flat_cyber_grid',
+      BASE_SKIN: 'pale_smooth',
+      OUTFITS: 'techwear_jacket_white',
+      MOUTH: 'bored_lazy',
+      EYES: 'bored_lazy_violet',
+      HAIR_STYLES: 'cyberpunk_undercut_electric_blue',
+      ACCESSORIES: 'earrings'
+    }
+  }
 ];
 
 export const PRESET_RECIPES = [
@@ -256,14 +369,14 @@ export const PRESET_RECIPES = [
   },
   {
     name: 'Neon Angel',
-    description: 'Etherial cyborg with platinum flowing hair and glowing halo',
+    description: 'Ethereal cyborg with platinum hair and glowing halo',
     traits: {
       BACKGROUND: 'neon_gradient_magenta_cyan',
       BASE_SKIN: 'pale_cyborg',
       OUTFITS: 'casual_kimono',
       MOUTH: 'stoic_neutral',
       EYES: 'stoic_neutral_heterochromia_cyan_pink',
-      HAIR_STYLES: 'flowing_long_platinum_blonde',
+      HAIR_STYLES: 'messy_curtain_platinum_blonde',
       ACCESSORIES: 'neon_halo'
     }
   },
@@ -295,11 +408,11 @@ export const PRESET_RECIPES = [
   },
   {
     name: 'Reptilian Spectre',
-    description: 'Scaley reptilian legend in minimalist tee with crimson gaze',
+    description: 'Scaley reptilian legend in white tactical techwear with crimson gaze',
     traits: {
       BACKGROUND: 'flat_cyber_grid',
       BASE_SKIN: 'warmolive_reptilian',
-      OUTFITS: 'minimalist_tee',
+      OUTFITS: 'techwear_jacket_white',
       MOUTH: 'bored_lazy',
       EYES: 'bored_lazy_crimson_red',
       HAIR_STYLES: 'messy_curtain_hot_pink',

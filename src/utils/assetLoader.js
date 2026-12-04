@@ -9,8 +9,8 @@ const imageCache = new Map();
 export function getCachedImage(url) {
   if (!url) return null;
   
-  // Append cache buster version param for pristine restored base skins & calibrated eyes
-  const versionedUrl = url.includes('?') ? url : `${url}?v=10.0`;
+  // Append cache buster version param for pristine restored base skins, calibrated eyes & fitted accessories
+  const versionedUrl = url.includes('?') ? url : `${url}?v=10.3`;
 
   if (imageCache.has(versionedUrl)) {
     return imageCache.get(versionedUrl);
@@ -65,7 +65,7 @@ export function preloadAllAssets() {
   ];
 
   allTraits.forEach(trait => {
-    if (trait.file) {
+    if (trait.file && !trait.comingSoon) {
       getCachedImage(trait.file);
     }
   });

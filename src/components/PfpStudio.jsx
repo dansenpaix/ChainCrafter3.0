@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import CanvasPreview from './CanvasPreview';
 import LayerControls from './LayerControls';
 import { Sparkles, Dices, RotateCcw, Flame, ShieldAlert, Award, Zap } from 'lucide-react';
@@ -16,17 +16,19 @@ import {
   RARITY_COLORS
 } from '../data/traitData';
 
-export default function PfpStudio() {
+export default function PfpStudio({ initialPreset = null }) {
   // Default trait selection for v2
-  const [selectedTraits, setSelectedTraits] = useState({
-    BACKGROUND: 'cyberpunk_grid',
-    BASE_SKIN: 'pale_cyborg',
-    OUTFITS: 'cyberpunk_hoodie',
-    MOUTH: 'confident_smirk',
-    EYES: 'confident_smirk_golden_amber',
-    HAIR_STYLES: 'spiky_shonen_electric_blue',
-    ACCESSORIES: 'cyber_visor'
-  });
+  const [selectedTraits, setSelectedTraits] = useState(() => (
+    initialPreset?.traits || {
+      BACKGROUND: 'cyberpunk_grid',
+      BASE_SKIN: 'pale_cyborg',
+      OUTFITS: 'cyberpunk_hoodie',
+      MOUTH: 'confident_smirk',
+      EYES: 'confident_smirk_golden_amber',
+      HAIR_STYLES: 'spiky_shonen_electric_blue',
+      ACCESSORIES: 'cyber_visor'
+    }
+  ));
 
   // Individual layer visibility state (all visible by default)
   const [layerVisibility, setLayerVisibility] = useState({
@@ -40,7 +42,14 @@ export default function PfpStudio() {
   });
 
   // Active preset name if any matches
-  const [activePreset, setActivePreset] = useState('Custom Build');
+  const [activePreset, setActivePreset] = useState(() => initialPreset?.name || 'Custom Build');
+
+  useEffect(() => {
+    if (initialPreset?.traits) {
+      setSelectedTraits(initialPreset.traits);
+      setActivePreset(initialPreset.name || 'Showcase Build');
+    }
+  }, [initialPreset]);
 
   // Handle trait selection
   const handleSelectTrait = (categoryId, traitId) => {
@@ -59,9 +68,13 @@ export default function PfpStudio() {
     }));
   };
 
-  // Randomize traits across all 7 categories
+  // Randomize traits across all 7 categories (excluding Coming Soon items)
   const handleRandomize = () => {
-    const getRandomItem = (arr) => arr[Math.floor(Math.random() * arr.length)].id;
+    const getRandomItem = (arr) => {
+      const available = arr.filter(item => !item.comingSoon);
+      const pool = available.length > 0 ? available : arr;
+      return pool[Math.floor(Math.random() * pool.length)].id;
+    };
 
     const newTraits = {
       BACKGROUND: getRandomItem(BACKGROUNDS),
@@ -82,7 +95,7 @@ export default function PfpStudio() {
     setSelectedTraits({
       BACKGROUND: 'solid_obsidian',
       BASE_SKIN: 'pale_smooth',
-      OUTFITS: 'minimalist_tee',
+      OUTFITS: 'techwear_jacket_white',
       MOUTH: 'stoic_neutral',
       EYES: 'stoic_neutral_golden_amber',
       HAIR_STYLES: 'messy_curtain_obsidian_black',

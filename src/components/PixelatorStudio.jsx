@@ -1,10 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Upload, Sliders, Image, Download, RefreshCw, Sparkles, Grid, Palette, Zap } from 'lucide-react';
+import { Upload, Sliders, Download, Sparkles, Grid, Palette, Zap } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PREVIEWS } from '../data/traitData';
 
 export default function PixelatorStudio() {
-  const [selectedImage, setSelectedImage] = useState('/nft_pfp_pack/PREVIEWS/preview_spiky_blue.png');
+  const [selectedImage, setSelectedImage] = useState(
+    PREVIEWS[0]?.file || '/nft_pfp_pack_v2/PREVIEWS/preview_spiky_blue.png'
+  );
   const [blockSize, setBlockSize] = useState(16); // 4px to 64px
   const [colorPalette, setColorPalette] = useState('ORIGINAL'); // ORIGINAL, DUOTONE, CRYPTOPUNK, MATRIX, GAMEBOY, NOIR
   const [showGridOverlay, setShowGridOverlay] = useState(true);
@@ -43,11 +45,13 @@ export default function PixelatorStudio() {
     const canvas = canvasRef.current;
     if (!canvas || !selectedImage) return;
 
+    let isCancelled = false;
     const ctx = canvas.getContext('2d');
-    const img = new Image();
+    const img = new window.Image();
     img.crossOrigin = 'anonymous';
 
     img.onload = () => {
+      if (isCancelled) return;
       // Standard output canvas 800x800
       canvas.width = 800;
       canvas.height = 800;
@@ -70,6 +74,8 @@ export default function PixelatorStudio() {
 
       // Apply Palette & Contrast Transformations
       for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] < 10) continue;
+
         let r = data[i];
         let g = data[i + 1];
         let b = data[i + 2];
@@ -154,7 +160,17 @@ export default function PixelatorStudio() {
       }
     };
 
+    img.onerror = () => {
+      if (!isCancelled) {
+        console.warn(`Failed to load pixelator image: ${selectedImage}`);
+      }
+    };
+
     img.src = selectedImage;
+
+    return () => {
+      isCancelled = true;
+    };
   }, [selectedImage, blockSize, colorPalette, showGridOverlay, contrastLevel]);
 
   // Download Pixel PFP

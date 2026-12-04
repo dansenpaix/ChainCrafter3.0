@@ -74,7 +74,7 @@ export default function TraitDocs() {
               <tr>
                 <td className="p-2.5 font-bold text-zinc-200">Hair Cut & Dye</td>
                 <td className="p-2.5 text-zinc-400">Curtain / Bob</td>
-                <td className="p-2.5 text-cyan-400">Undercut / Long</td>
+                <td className="p-2.5 text-cyan-400">Cyber Undercut</td>
                 <td className="p-2.5 text-purple-400">Spiky Shonen</td>
                 <td className="p-2.5 text-amber-400 font-bold">Neon Green + Spiky</td>
               </tr>
@@ -87,7 +87,7 @@ export default function TraitDocs() {
               </tr>
               <tr>
                 <td className="p-2.5 font-bold text-zinc-200">Outfit</td>
-                <td className="p-2.5 text-zinc-400">Minimalist Tee / Kimono</td>
+                <td className="p-2.5 text-zinc-400">White Techwear / Kimono</td>
                 <td className="p-2.5 text-cyan-400">Cyberpunk Hoodie</td>
                 <td className="p-2.5 text-purple-400">Techwear Jacket</td>
                 <td className="p-2.5 text-amber-400 font-bold">Mecha Collar</td>

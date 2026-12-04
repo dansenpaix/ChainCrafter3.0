@@ -137,17 +137,22 @@ export default function LayerControls({ selectedTraits, onSelectTrait }) {
       <div className="flex-1 overflow-y-auto max-h-[400px] pr-1">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
           {getCategoryOptions(activeCategory).map((option) => {
-            const isSelected = selectedTraits[activeCategory] === option.id;
+            const isComingSoon = Boolean(option.comingSoon);
+            const isSelected = !isComingSoon && selectedTraits[activeCategory] === option.id;
             const rarityInfo = option.rarity ? RARITY_COLORS[option.rarity] : RARITY_COLORS.Common;
 
             return (
               <div
                 key={option.id}
-                onClick={() => onSelectTrait(activeCategory, option.id)}
-                className={`relative group cursor-pointer p-2 border transition-all flex flex-col justify-between ${
-                  isSelected
-                    ? 'bg-zinc-950 border-cyan-400 shadow-[3px_3px_0px_0px_#00f3ff]'
-                    : 'bg-zinc-950 border-zinc-800 hover:border-zinc-600 hover:bg-zinc-900'
+                onClick={isComingSoon ? undefined : () => onSelectTrait(activeCategory, option.id)}
+                aria-disabled={isComingSoon || undefined}
+                title={isComingSoon ? `${option.name} — Coming Soon` : option.name}
+                className={`relative group p-2 border transition-all flex flex-col justify-between ${
+                  isComingSoon
+                    ? 'cursor-not-allowed bg-zinc-950/50 border-zinc-800/70 opacity-70 select-none'
+                    : isSelected
+                    ? 'cursor-pointer bg-zinc-950 border-cyan-400 shadow-[3px_3px_0px_0px_#00f3ff]'
+                    : 'cursor-pointer bg-zinc-950 border-zinc-800 hover:border-zinc-600 hover:bg-zinc-900'
                 }`}
               >
                 {/* Image Thumbnail / Color Swatch */}
@@ -156,16 +161,27 @@ export default function LayerControls({ selectedTraits, onSelectTrait }) {
                     <img
                       src={option.file}
                       alt={option.name}
-                      className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-200"
+                      className={`w-full h-full object-contain transition-transform duration-200 ${
+                        isComingSoon ? 'opacity-30 grayscale' : 'group-hover:scale-105'
+                      }`}
                       loading="lazy"
                     />
                   ) : option.colorHex ? (
                     <div
-                      className="w-full h-full"
+                      className={`w-full h-full ${isComingSoon ? 'opacity-30 grayscale' : ''}`}
                       style={{ backgroundColor: option.colorHex }}
                     />
                   ) : (
                     <span className="text-zinc-600 text-xs">None</span>
+                  )}
+
+                  {/* Coming Soon Overlay */}
+                  {isComingSoon && (
+                    <div className="absolute inset-0 bg-zinc-950/55 flex items-center justify-center p-1">
+                      <span className="px-2 py-1 bg-zinc-950/95 border border-amber-500/80 text-amber-400 text-[9px] font-bold uppercase tracking-widest text-center shadow-[2px_2px_0px_0px_#09090b]">
+                        Coming Soon
+                      </span>
+                    </div>
                   )}
 
                   {/* Active Indicator Checkmark */}
@@ -179,15 +195,26 @@ export default function LayerControls({ selectedTraits, onSelectTrait }) {
                 {/* Trait Title & Rarity Badge */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[11px] font-bold text-zinc-200 truncate w-full" title={option.name}>
+                    <span
+                      className={`text-[11px] font-bold truncate w-full ${
+                        isComingSoon ? 'text-zinc-500' : 'text-zinc-200'
+                      }`}
+                      title={option.name}
+                    >
                       {option.name}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between text-[9px]">
-                    <span className={`px-1.5 py-0.5 border font-bold ${rarityInfo.bg} ${rarityInfo.text} ${rarityInfo.border}`}>
-                      {option.rarity || 'Common'}
-                    </span>
+                    {isComingSoon ? (
+                      <span className="px-1.5 py-0.5 border font-bold bg-amber-950/50 text-amber-400 border-amber-700/70">
+                        Coming Soon
+                      </span>
+                    ) : (
+                      <span className={`px-1.5 py-0.5 border font-bold ${rarityInfo.bg} ${rarityInfo.text} ${rarityInfo.border}`}>
+                        {option.rarity || 'Common'}
+                      </span>
+                    )}
                     {option.style && (
                       <span className="text-zinc-400 truncate max-w-[50px]">{option.style}</span>
                     )}
