@@ -5,7 +5,7 @@ import { PREVIEWS } from '../data/traitData';
 
 export default function PixelatorStudio() {
   const [selectedImage, setSelectedImage] = useState(
-    PREVIEWS[0]?.file || '/nft_pfp_pack_v2/PREVIEWS/preview_spiky_blue.png'
+    PREVIEWS[0]?.file || '/nft_pfp_pack_v2/PREVIEWS/showcase_1_volt_visor.jpg'
   );
   const [blockSize, setBlockSize] = useState(16); // 4px to 64px
   const [colorPalette, setColorPalette] = useState('ORIGINAL'); // ORIGINAL, DUOTONE, CRYPTOPUNK, MATRIX, GAMEBOY, NOIR
@@ -251,7 +251,7 @@ export default function PixelatorStudio() {
                       selectedImage === preview.file ? 'border-cyan-400 shadow-[2px_2px_0px_0px_#00f3ff]' : 'border-zinc-800 hover:border-zinc-600'
                     }`}
                   >
-                    <img src={preview.file} alt={preview.name} className="w-full h-full object-cover" />
+                    <img src={preview.file} alt={preview.name} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                   </button>
                 ))}
               </div>

@@ -2,7 +2,7 @@ import React, { useRef, useEffect, useState } from 'react';
 import { Download, FileJson, Eye, EyeOff, ZoomIn, ZoomOut, Maximize2, Sparkles, Check, Zap } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { CATEGORIES, BACKGROUNDS, BASE_SKINS, OUTFITS, MOUTHS, EYES, HAIR_STYLES, ACCESSORIES, RARITY_COLORS, LAYER_OFFSETS, getLayerOffset } from '../data/traitData';
-import { getCachedImage, loadImagesBatch, preloadAllAssets } from '../utils/assetLoader';
+import { getCachedImage, loadImagesBatch, scheduleIdlePreload } from '../utils/assetLoader';
 
 export default function CanvasPreview({
   selectedTraits,
@@ -16,11 +16,6 @@ export default function CanvasPreview({
   const [downloading, setDownloading] = useState(false);
   const [copiedMetadata, setCopiedMetadata] = useState(false);
   const [zoomLevel, setZoomLevel] = useState(1);
-
-  // Preload all trait assets into memory cache on mount
-  useEffect(() => {
-    preloadAllAssets();
-  }, []);
 
   // Helper to map category to selected item object
   const getSelectedTraitObject = (categoryId) => {
@@ -128,6 +123,7 @@ export default function CanvasPreview({
         }));
         drawLayers(layersWithImages);
         setLoading(false);
+        scheduleIdlePreload();
       });
     }
 

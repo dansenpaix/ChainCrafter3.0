@@ -157,7 +157,12 @@ export default function LayerControls({ selectedTraits, onSelectTrait }) {
               >
                 {/* Image Thumbnail / Color Swatch */}
                 <div className="relative aspect-square bg-canvas-transparent border border-zinc-800 mb-1.5 flex items-center justify-center overflow-hidden">
-                  {option.file ? (
+                  {option.type === 'Solid' && option.colorHex ? (
+                    <div
+                      className={`w-full h-full ${isComingSoon ? 'opacity-30 grayscale' : ''}`}
+                      style={{ backgroundColor: option.colorHex }}
+                    />
+                  ) : option.file ? (
                     <img
                       src={option.file}
                       alt={option.name}
@@ -165,6 +170,7 @@ export default function LayerControls({ selectedTraits, onSelectTrait }) {
                         isComingSoon ? 'opacity-30 grayscale' : 'group-hover:scale-105'
                       }`}
                       loading="lazy"
+                      decoding="async"
                     />
                   ) : option.colorHex ? (
                     <div

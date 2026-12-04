@@ -85,6 +85,8 @@ export default function ShowcaseGallery({ onSelectPreset, setActiveTab }) {
                 src={item.file}
                 alt={item.name}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                loading="lazy"
+                decoding="async"
               />
               <div className="absolute inset-0 bg-zinc-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                 <div className="bg-zinc-950 text-cyan-400 border border-cyan-500 px-3 py-1 text-xs font-bold flex items-center space-x-1">

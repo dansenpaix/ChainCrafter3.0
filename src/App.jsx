@@ -1,19 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Header from './components/Header';
 import PfpStudio from './components/PfpStudio';
 import PixelatorStudio from './components/PixelatorStudio';
 import ShowcaseGallery from './components/ShowcaseGallery';
 import TraitDocs from './components/TraitDocs';
-import { preloadAllAssets } from './utils/assetLoader';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('generator');
   const [studioPreset, setStudioPreset] = useState(null);
-
-  useEffect(() => {
-    // Preload all 70+ layer PNG assets on app launch
-    preloadAllAssets();
-  }, []);
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col font-mono selection:bg-cyan-500 selection:text-zinc-950">
